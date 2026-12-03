@@ -2,7 +2,7 @@ use anyhow::{anyhow, Context, Result};
 use std::io::ErrorKind;
 use std::process::Command;
 
-pub const PACTL: &str = "pactl";
+const PACTL: &str = "pactl";
 
 // pactl translates its labels ("Sink #" is "Ziel #" in German), the parser needs English
 fn build_pactl(args: &[&str]) -> Command {
