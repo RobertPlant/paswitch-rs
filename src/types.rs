@@ -67,4 +67,31 @@ mod tests {
     fn test_rejects_an_empty_search() {
         assert_eq!(parse_type(&[""]), None)
     }
+
+    #[test]
+    fn test_clap_and_try_from_accept_the_same_modes() {
+        let mut disagreements = Vec::new();
+        for search in [None, Some("Fiio")] {
+            for (list, interactive) in [(false, false), (false, true), (true, false), (true, true)]
+            {
+                let args = ["paswitch-rs"]
+                    .into_iter()
+                    .chain(search)
+                    .chain(list.then_some("--list"))
+                    .chain(interactive.then_some("--interactive"));
+                let cli = Cli {
+                    search: search.map(str::to_string),
+                    search_key: String::new(),
+                    case_sensitive: false,
+                    list,
+                    interactive,
+                };
+                if Cli::try_parse_from(args).is_ok() != Type::try_from(&cli).is_ok() {
+                    disagreements.push((search, list, interactive));
+                }
+            }
+        }
+
+        assert_eq!(disagreements, [])
+    }
 }
