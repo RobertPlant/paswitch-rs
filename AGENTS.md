@@ -46,6 +46,7 @@
 - A rule written in two places (the clap `ArgGroup` and `Type::try_from`) gets a test that the two agree over
   every input, never one against a third copy in the test.
 - No em-dashes in code, comments or docs. Use a comma, hyphen or full stop.
+- Wrap Markdown prose at 80 columns. Tables, headings, URLs and code blocks stay on one line.
 - Commit messages are one line, past tense, full stop, under about 60 characters: `Added a --version flag.`
   Say what changed, not how. A body only for the why the diff can't show.
 - Review fixes fold into the commit they fix (`git commit --fixup`, then autosquash), not a `fix review`
